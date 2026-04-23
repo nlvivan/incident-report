@@ -4,12 +4,9 @@ use App\Http\Controllers\BarangayController;
 use App\Http\Controllers\IncidentController;
 use App\Http\Controllers\UserController;
 use App\Models\Incident;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Laravel\Fortify\Features;
-
-Auth::loginUsingId(1);
 
 Route::inertia('/', 'welcome', [
     'canRegister' => Features::enabled(Features::registration()),
