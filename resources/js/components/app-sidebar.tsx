@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid, Map } from 'lucide-react';
+import { AlertTriangle, BookOpen, FolderGit2, LayoutGrid, Map, Users } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -15,6 +15,8 @@ import {
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
 import { index as barangaysIndex } from '@/routes/barangays';
+import { index as incidentsIndex } from '@/routes/incidents';
+import { index as usersIndex } from '@/routes/users';
 import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
@@ -27,6 +29,16 @@ const mainNavItems: NavItem[] = [
         title: 'Barangay',
         href: barangaysIndex(),
         icon: Map,
+    },
+    {
+        title: 'Incident',
+        href: incidentsIndex(),
+        icon: AlertTriangle,
+    },
+    {
+        title: 'Users',
+        href: usersIndex(),
+        icon: Users,
     },
 ];
 

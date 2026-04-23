@@ -12,6 +12,12 @@
         'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
+    --font-serif:
+        'Instrument Serif', ui-serif, Georgia, Cambria, 'Times New Roman',
+        Times, serif;
+    --font-mono:
+        ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas,
+        'Liberation Mono', monospace;
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -62,39 +68,39 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --destructive-foreground: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.87 0 0);
-    --chart-1: oklch(0.646 0.222 41.116);
-    --chart-2: oklch(0.6 0.118 184.704);
-    --chart-3: oklch(0.398 0.07 227.392);
-    --chart-4: oklch(0.828 0.189 84.429);
-    --chart-5: oklch(0.769 0.188 70.08);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.87 0 0);
+    --background: #faf6ef;
+    --foreground: #3d0f15;
+    --card: #ffffff;
+    --card-foreground: #3d0f15;
+    --popover: #ffffff;
+    --popover-foreground: #3d0f15;
+    --primary: #6b1c2b;
+    --primary-foreground: #f5e6d3;
+    --secondary: #f1ece2;
+    --secondary-foreground: #3d0f15;
+    --muted: #f1ece2;
+    --muted-foreground: #8a5a52;
+    --accent: #f5e6d3;
+    --accent-foreground: #3d0f15;
+    --destructive: #a32d2d;
+    --destructive-foreground: #fcebeb;
+    --border: #e5dccb;
+    --input: #e5dccb;
+    --ring: #6b1c2b;
+    --chart-1: #a32d2d;
+    --chart-2: #6b1c2b;
+    --chart-3: #ba7517;
+    --chart-4: #185fa5;
+    --chart-5: #3b6d11;
+    --radius: 0.5rem;
+    --sidebar: #3d0f15;
+    --sidebar-foreground: #f5e6d3;
+    --sidebar-primary: #6b1c2b;
+    --sidebar-primary-foreground: #f5e6d3;
+    --sidebar-accent: #6b1c2b;
+    --sidebar-accent-foreground: #f5e6d3;
+    --sidebar-border: #5a1a24;
+    --sidebar-ring: #6b1c2b;
 }
 
 .dark {
@@ -140,4 +146,11 @@
     body {
         @apply bg-background text-foreground;
     }
+}
+
+/* Trap Leaflet's internal z-index (panes/controls up to 700) inside its own
+   stacking context so markers and popups don't bleed through dialogs/popovers. */
+.leaflet-container {
+    z-index: 0;
+    isolation: isolate;
 }
